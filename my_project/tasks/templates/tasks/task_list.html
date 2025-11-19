@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Мои задачи{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 mt-3">
+    <h2 class="fw-bold">Мои задачи</h2>
+    <a href="{% url 'task_add' %}" class="btn btn-success shadow-sm">Добавить задачу</a>
+</div>
+
+<div class="row g-3">
+    {% for task in tasks %}
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ task.title }}</h5>
+                <p class="card-text text-muted">{{ task.description }}</p>
+                <p class="mb-1"><strong>Статус:</strong> {{ task.get_status_display }}</p>
+                <p class="mb-2"><strong>Дедлайн:</strong> {{ task.deadline|date:"d.m.Y H:i" }}</p>
+                <div class="d-flex justify-content-end gap-2">
+                    <a href="{% url 'task_edit' task.id %}" class="btn btn-sm btn-outline-warning">Редактировать</a>
+                    <a href="{% url 'task_delete' task.id %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center shadow-sm">Задач нет</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
